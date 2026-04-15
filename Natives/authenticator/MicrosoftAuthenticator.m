@@ -1,5 +1,6 @@
 #import "AFNetworking.h"
 #import "BaseAuthenticator.h"
+#import "../config.h"
 #import "../ios_uikit_bridge.h"
 #import "../utils.h"
 #include "jni.h"
@@ -12,7 +13,7 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
     callback(localize(@"login.msa.progress.acquireAccessToken", nil), YES);
 
     NSDictionary *data = @{
-        @"client_id": @"00000000402b5328",
+        @"client_id": MSA_CLIENT_ID,
         (refresh ? @"refresh_token" : @"code"): authcode,
         @"grant_type": refresh ? @"refresh_token" : @"authorization_code",
         @"redirect_url": @"https://login.live.com/oauth20_desktop.srf",
@@ -43,7 +44,7 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
             @"SiteName": @"user.auth.xboxlive.com",
             @"RpsTicket": accessToken
         },
-        @"RelyingParty": @"http://auth.xboxlive.com",
+        @"RelyingParty": @"https://auth.xboxlive.com",
         @"TokenType": @"JWT"
     };
 
@@ -69,7 +70,7 @@ typedef void(^XSTSCallback)(NSString *xsts, NSString *uhs);
         };
 
         // Obtain XSTS for getting the Xbox gamertag
-        [self acquireXSTSFor:@"http://xboxlive.com" token:response[@"Token"] xstsCallback:^(NSString *xsts, NSString *uhs){
+        [self acquireXSTSFor:@"https://xboxlive.com" token:response[@"Token"] xstsCallback:^(NSString *xsts, NSString *uhs){
             if (xsts == nil) {
                 callback(nil, NO);
                 return;

@@ -272,13 +272,19 @@
     [controller addAction:[UIAlertAction actionWithTitle:localize(@"OK", nil) style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         NSArray *textFields = controller.textFields;
         UITextField *field = textFields[0];
+        // Sanitize filename: use only the last path component to prevent path traversal
+        NSString *sanitizedName = field.text.lastPathComponent;
+        if (sanitizedName.length == 0) {
+            showDialog(localize(@"custom_controls.control_menu.save.error.write", nil), @"Invalid file name");
+            return;
+        }
         NSError *error;
         NSData *jsonData = [NSJSONSerialization dataWithJSONObject:self.ctrlView.layoutDictionary options:NSJSONWritingPrettyPrinted error:&error];
         if (jsonData == nil) {
             showDialog(localize(@"custom_controls.control_menu.save.error.json", nil), error.localizedDescription);
             return;
         }
-        BOOL success = [jsonData writeToFile:[NSString stringWithFormat:@"%s/controlmap/%@.json", getenv("POJAV_HOME"), field.text] options:NSDataWritingAtomic error:&error];
+        BOOL success = [jsonData writeToFile:[NSString stringWithFormat:@"%s/controlmap/%@.json", getenv("POJAV_HOME"), sanitizedName] options:NSDataWritingAtomic error:&error];
         if (!success) {
             showDialog(localize(@"custom_controls.control_menu.save.error.write", nil), error.localizedDescription);
             return;
@@ -288,7 +294,7 @@
             [self dismissViewControllerAnimated:!isInGame completion:nil];
         }
 
-        self.currentFileName = field.text;
+        self.currentFileName = sanitizedName;
         [self.undoManager removeAllActions];
     }]];
     if (exit) {
