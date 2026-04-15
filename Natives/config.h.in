@@ -21,3 +21,6 @@
 # define CONFIG_CURSEFORGE_API_KEY nil
 #endif
 
+// Microsoft OAuth public client ID — centralized to avoid duplication
+#define MSA_CLIENT_ID @"00000000402b5328"
+

@@ -3,6 +3,7 @@
 #import "authenticator/BaseAuthenticator.h"
 #import "AccountListViewController.h"
 #import "AFNetworking.h"
+#import "config.h"
 #import "LauncherPreferences.h"
 #import "UIImageView+AFNetworking.h"
 #import "ios_uikit_bridge.h"
@@ -195,11 +196,15 @@
 }
 
 - (void)actionLoginMicrosoft:(UITableViewCell *)sender {
-    NSURL *url = [NSURL URLWithString:@"https://login.live.com/oauth20_authorize.srf?client_id=00000000402b5328&response_type=code&scope=service%3A%3Auser.auth.xboxlive.com%3A%3AMBI_SSL&redirect_url=https%3A%2F%2Flogin.live.com%2Foauth20_desktop.srf"];
+    NSString *urlString = [NSString stringWithFormat:
+        @"https://login.live.com/oauth20_authorize.srf?client_id=%@&response_type=code&scope=service%%3A%%3Auser.auth.xboxlive.com%%3A%%3AMBI_SSL&redirect_url=https%%3A%%2F%%2Flogin.live.com%%2Foauth20_desktop.srf",
+        MSA_CLIENT_ID];
+    NSURL *url = [NSURL URLWithString:urlString];
+    NSString *callbackScheme = [NSString stringWithFormat:@"ms-xal-%@", MSA_CLIENT_ID];
 
     self.authVC =
         [[ASWebAuthenticationSession alloc] initWithURL:url
-        callbackURLScheme:@"ms-xal-00000000402b5328"
+        callbackURLScheme:callbackScheme
         completionHandler:^(NSURL * _Nullable callbackURL, NSError * _Nullable error)
     {
         if (callbackURL == nil) {
