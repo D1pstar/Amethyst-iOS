@@ -6,7 +6,13 @@
 	objectVersion = 56;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		DE0001012DDC500000000001 /* MicrosoftAuthenticatorKeychainTests.m in Sources */ = {isa = PBXBuildFile; fileRef = DE0001002DDC500000000001 /* MicrosoftAuthenticatorKeychainTests.m */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		DE0001002DDC500000000001 /* MicrosoftAuthenticatorKeychainTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MicrosoftAuthenticatorKeychainTests.m; sourceTree = "<group>"; };
+		DE0001032DDC500000000003 /* AmethystTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AmethystTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		054957CB2986E91000EFD4CE /* Makefile */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
 		054957CC2986E91000EFD4CE /* .gitmodules */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = .gitmodules; sourceTree = "<group>"; };
 		054957CE2986E91000EFD4CE /* .github */ = {isa = PBXFileReference; lastKnownFileType = folder; path = .github; sourceTree = "<group>"; };
@@ -37,7 +43,25 @@
 				78F6C43C2DDC419E00F91915 /* entitlements.trollstore.xml */,
 				054957D02986E91000EFD4CE /* Natives */,
 				054957D12986E91000EFD4CE /* README.md */,
+				DE0001042DDC500000000004 /* Tests */,
+				DE0001052DDC500000000005 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		DE0001042DDC500000000004 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				DE0001002DDC500000000001 /* MicrosoftAuthenticatorKeychainTests.m */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		DE0001052DDC500000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DE0001032DDC500000000003 /* AmethystTests.xctest */,
+			);
+			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -59,6 +83,46 @@
 		};
 /* End PBXLegacyTarget section */
 
+/* Begin PBXNativeTarget section */
+		DE0001022DDC500000000002 /* AmethystTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE0001092DDC500000000009 /* Build configuration list for PBXNativeTarget "AmethystTests" */;
+			buildPhases = (
+				DE0001062DDC500000000006 /* Sources */,
+				DE0001072DDC500000000007 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AmethystTests;
+			productName = AmethystTests;
+			productReference = DE0001032DDC500000000003 /* AmethystTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DE0001062DDC500000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE0001012DDC500000000001 /* MicrosoftAuthenticatorKeychainTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DE0001072DDC500000000007 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXProject section */
 		054957C12986E8DC00EFD4CE /* Project object */ = {
 			isa = PBXProject;
@@ -67,6 +131,9 @@
 				LastUpgradeCheck = 1420;
 				TargetAttributes = {
 					054957C52986E8DC00EFD4CE = {
+						CreatedOnToolsVersion = 14.2;
+					};
+					DE0001022DDC500000000002 = {
 						CreatedOnToolsVersion = 14.2;
 					};
 				};
@@ -80,10 +147,12 @@
 				Base,
 			);
 			mainGroup = 054957C02986E8DC00EFD4CE;
+			productRefGroup = DE0001052DDC500000000005 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				054957C52986E8DC00EFD4CE /* Angel Aura Amethyst */,
+				DE0001022DDC500000000002 /* AmethystTests */,
 			);
 		};
 /* End PBXProject section */
@@ -135,6 +204,36 @@
 			};
 			name = Release;
 		};
+		DE00010A2DDC500000000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.angelauramc.amethyst.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DE00010B2DDC500000000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.angelauramc.amethyst.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -152,6 +251,15 @@
 			buildConfigurations = (
 				054957C92986E8DC00EFD4CE /* Debug */,
 				054957CA2986E8DC00EFD4CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DE0001092DDC500000000009 /* Build configuration list for PBXNativeTarget "AmethystTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE00010A2DDC500000000010 /* Debug */,
+				DE00010B2DDC500000000011 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
